@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Training Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI Model Training Platform</h1>
+            <p>Train and evaluate supervised learning models with PCA and noise injection</p>
+        </div>
+
+        <div class="content">
+            <!-- Step 1: Upload Dataset -->
+            <div class="section">
+                <h2><span class="section-number">1</span> Upload Dataset</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <h3>Drag & Drop your CSV file here</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="fileInput" accept=".csv">
+                </div>
+                <div id="fileInfo" class="file-info" style="display:none;">
+                    <strong>File:</strong> <span id="fileName"></span><br>
+                    <strong>Size:</strong> <span id="fileSize"></span>
+                </div>
+            </div>
+
+            <!-- Step 2: Select Algorithms -->
+            <div class="section">
+                <h2><span class="section-number">2</span> Select Algorithms & Configure Subsets</h2>
+                <div class="algorithm-grid">
+                    <div class="algorithm-card" data-algo="knn">
+                        <input type="checkbox" id="knn" value="knn">
+                        <label for="knn">K-Nearest Neighbors (KNN)</label>
+                        <div class="subset-config" id="config-knn">
+                            <label>Data Subset Range (e.g., 0-500):</label>
+                            <input type="text" placeholder="all or 0-500" id="subset-knn">
+                        </div>
+                    </div>
+                    <div class="algorithm-card" data-algo="svm">
+                        <input type="checkbox" id="svm" value="svm">
+                        <label for="svm">Support Vector Machine (SVM)</label>
+                        <div class="subset-config" id="config-svm">
+                            <label>Data Subset Range (e.g., 501-1000):</label>
+                            <input type="text" placeholder="all or 501-1000" id="subset-svm">
+                        </div>
+                    </div>
+                    <div class="algorithm-card" data-algo="dt">
+                        <input type="checkbox" id="dt" value="dt">
+                        <label for="dt">Decision Tree</label>
+                        <div class="subset-config" id="config-dt">
+                            <label>Data Subset Range (e.g., 1001-1500):</label>
+                            <input type="text" placeholder="all or 1001-1500" id="subset-dt">
+                        </div>
+                    </div>
+                    <div class="algorithm-card" data-algo="ensemble">
+                        <input type="checkbox" id="ensemble" value="ensemble">
+                        <label for="ensemble">Ensemble (Random Forest)</label>
+                        <div class="subset-config" id="config-ensemble">
+                            <label>Data Subset Range (e.g., 0-1500):</label>
+                            <input type="text" placeholder="all or 0-1500" id="subset-ensemble">
+                        </div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <strong>Note:</strong> Specify which rows each algorithm should train on. Leave empty or type 'all' to use entire dataset. PCA will be applied automatically to reduce feature dimensions.
+                </div>
+            </div>
+
+            <!-- Step 3: Noise Configuration -->
+            <div class="section">
+                <h2><span class="section-number">3</span> Configure Noise Injection (Add Noisy Rows)</h2>
+                <div class="noise-options">
+                    <div class="noise-card" data-noise="gaussian">
+                        <input type="checkbox" id="noise1" value="gaussian">
+                        <label for="noise1">Gaussian Noise</label>
+                        <div class="noise-params" id="params-gaussian">
+                            <label>Number of Noisy Rows:</label>
+                            <input type="number" min="0" step="1" value="100" id="rows-gaussian">
+                            <label>Noise Level (0-1):</label>
+                            <input type="number" step="0.01" min="0" max="1" value="0.5" id="level-gaussian">
+                        </div>
+                    </div>
+                    <div class="noise-card" data-noise="uniform">
+                        <input type="checkbox" id="noise2" value="uniform">
+                        <label for="noise2">Uniform Noise</label>
+                        <div class="noise-params" id="params-uniform">
+                            <label>Number of Noisy Rows:</label>
+                            <input type="number" min="0" step="1" value="100" id="rows-uniform">
+                            <label>Noise Level (0-1):</label>
+                            <input type="number" step="0.01" min="0" max="1" value="0.5" id="level-uniform">
+                        </div>
+                    </div>
+                    <div class="noise-card" data-noise="salt_pepper">
+                        <input type="checkbox" id="noise3" value="salt_pepper">
+                        <label for="noise3">Salt & Pepper Noise</label>
+                        <div class="noise-params" id="params-salt_pepper">
+                            <label>Number of Noisy Rows:</label>
+                            <input type="number" min="0" step="1" value="100" id="rows-salt_pepper">
+                            <label>Noise Level (0-1):</label>
+                            <input type="number" step="0.01" min="0" max="1" value="0.3" id="level-salt_pepper">
+                        </div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <strong>Info:</strong> Select ONE noise type to add noisy duplicate rows to your dataset. The specified number of rows will be randomly duplicated with noise added. This tests model robustness.
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="btn-container">
+                <button class="btn" id="trainBtn">🚀 Train Models & Generate Report</button>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-container" id="progressContainer">
+                <h3>Training in Progress...</h3>
+                <div class="spinner"></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill">0%</div>
+                </div>
+                <p id="progressText" style="text-align:center; margin-top:10px; color:#666;">Initializing...</p>
+            </div>
+
+            <!-- Results -->
+            <div class="results" id="results">
+                <div class="section">
+                    <h2>📊 Training Results</h2>
+                    <div id="resultsContent"></div>
+                    <div class="btn-container">
+                        <button class="btn" id="downloadBtn">📥 Download Full Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

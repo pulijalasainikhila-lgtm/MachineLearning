@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Connection Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .test-box {
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .success { border-color: #4caf50; background: #e8f5e9; }
+        .error { border-color: #f44336; background: #ffebee; }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        pre {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Server Connection Test</h1>
+    
+    <div class="test-box">
+        <h3>Test 1: Server Health Check</h3>
+        <button onclick="testHealth()">Test Health Endpoint</button>
+        <div id="healthResult"></div>
+    </div>
+
+    <div class="test-box">
+        <h3>Test 2: Check Server Logs</h3>
+        <p>Open your terminal where <code>node server.js</code> is running and check for any errors.</p>
+    </div>
+
+    <div class="test-box">
+        <h3>Test 3: Browser Console</h3>
+        <p>Press F12 to open browser console and check for errors.</p>
+        <button onclick="console.log('Console test - if you see this, console is working')">Log to Console</button>
+    </div>
+
+    <div class="test-box">
+        <h3>Current Configuration</h3>
+        <pre>Server URL: http://localhost:3000
+API Base: http://localhost:3000/api
+Health Check: http://localhost:3000/api/health
+Main App: http://localhost:3000/index.html</pre>
+    </div>
+
+    <script>
+        async function testHealth() {
+            const resultDiv = document.getElementById('healthResult');
+            resultDiv.innerHTML = '<p>Testing...</p>';
+            
+            try {
+                console.log('Testing health endpoint...');
+                const response = await fetch('http://localhost:3000/api/health');
+                console.log('Response:', response);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('Data:', data);
+                
+                resultDiv.innerHTML = `
+                    <div style="color: green;">
+                        <strong>✓ SUCCESS!</strong><br>
+                        Response: ${JSON.stringify(data, null, 2)}
+                    </div>
+                `;
+                resultDiv.parentElement.classList.add('success');
+            } catch (error) {
+                console.error('Health check failed:', error);
+                resultDiv.innerHTML = `
+                    <div style="color: red;">
+                        <strong>✗ FAILED!</strong><br>
+                        Error: ${error.message}<br><br>
+                        <strong>Troubleshooting:</strong><br>
+                        1. Make sure server is running: <code>node server.js</code><br>
+                        2. Check terminal for errors<br>
+                        3. Try restarting the server<br>
+                        4. Check if port 3000 is already in use
+                    </div>
+                `;
+                resultDiv.parentElement.classList.add('error');
+            }
+        }
+
+        // Auto-test on page load
+        window.addEventListener('load', () => {
+            console.log('Page loaded, running auto-test...');
+            setTimeout(testHealth, 500);
+        });
+    </script>
+</body>
+</html>

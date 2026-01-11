@@ -1,0 +1,61 @@
+# ===============================
+# Node.js
+# ===============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===============================
+# Python
+# ===============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.log
+
+# Virtual environments
+venv/
+venv2/
+.env/
+.venv/
+
+# ===============================
+# Python build / config
+# ===============================
+pyvenv.cfg
+*.egg-info/
+dist/
+build/
+
+# ===============================
+# Uploaded / generated files
+# ===============================
+uploads/
+reports/
+
+# ===============================
+# ZIP files
+# ===============================
+*.zip
+
+# ===============================
+# OS / Editor files
+# ===============================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ===============================
+# Environment variables
+# ===============================
+.env
+.env.local
+
+# ===============================
+# Misc
+# ===============================
+coverage/
+.cache/
